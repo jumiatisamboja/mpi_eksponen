@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eksponen - Media Pembelajaran Interaktif (Fase E)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- KaTeX for beautiful math formulas -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+    
+    <style>
+        /* Custom Scrollbar for inner content */
+        .custom-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        /* Aspect Ratio Container for 16:9 Mockup */
+        .mockup-container {
+            aspect-ratio: 16 / 9;
+            width: 100%;
+            max-width: 1120px;
+        }
+        /* Custom glass effect */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(8px);
+        }
+    </style>
+</head>
+<body class="bg-slate-900 min-h-screen flex items-center justify-center p-4 font-sans text-slate-800">
+
+    <!-- Outer Mockup Frame simulating a Smart Display / Tablet -->
+    <div class="w-full max-w-[1200px] bg-slate-800 rounded-3xl p-4 shadow-2xl border-4 border-slate-700 relative overflow-hidden">
+        <!-- Status Bar Mimic -->
+        <div class="flex justify-between items-center px-4 pb-3 text-slate-400 text-xs font-semibold">
+            <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-red-500"></span>
+                <span class="w-3 h-3 rounded-full bg-yellow-500"></span>
+                <span class="w-3 h-3 rounded-full bg-green-500"></span>
+                <span class="ml-2">Eksponen - Fase E SMA</span>
+            </div>
+            <div class="flex items-center gap-4">
+                <span class="bg-indigo-900/50 text-indigo-300 px-3 py-1 rounded-full text-[10px] border border-indigo-700/50">Jumiati, S.Pd, M.Pd.</span>
+                <span id="liveClock"><i class="far fa-clock mr-1"></i>00:00</span>
+            </div>
+        </div>
+
+        <!-- Inner 16:9 Display Container -->
+        <div class="mockup-container relative bg-slate-950 rounded-2xl overflow-hidden shadow-inner flex flex-col">
+            
+            <!-- BACKGROUND DECORATIONS -->
+            <div class="absolute inset-0 pointer-events-none opacity-10">
+                <div class="absolute top-10 left-10 w-72 h-72 bg-indigo-500 rounded-full blur-3xl"></div>
+                <div class="absolute bottom-10 right-10 w-80 h-80 bg-violet-500 rounded-full blur-3xl"></div>
+                <div class="absolute top-1/2 left-1/3 w-96 h-96 bg-purple-500 rounded-full blur-3xl"></div>
+            </div>
+
+            <!-- MAIN HEADER BAR -->
+            <header class="h-16 bg-slate-900 border-b border-slate-800 flex items-center justify-between px-6 z-10">
+                <div class="flex items-center gap-3 cursor-pointer" onclick="switchSection('home')">
+                    <div class="bg-gradient-to-tr from-indigo-500 to-purple-600 p-2 rounded-xl text-white shadow-md">
+                        <i class="fas fa-square-root-variable text-lg"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-white font-bold text-sm tracking-wide">MATH-LAB: EKSPONEN</h1>
+                        <p class="text-[10px] text-slate-400">Penyusun: Jumiati, S.Pd, M.Pd.</p>
+                    </div>
+                </div>
+
+                <!-- Navigation Tabs -->
+                <nav class="hidden md:flex items-center gap-2">
+                    <button onclick="switchSection('home')" id="nav-home" class="nav-btn px-4 py-1.5 text-xs font-semibold rounded-lg text-indigo-400 hover:bg-slate-800 transition-all">
+                        <i class="fas fa-home mr-1.5"></i>Beranda
+                    </button>
+                    <button onclick="switchSection('tujuan')" id="nav-tujuan" class="nav-btn px-4 py-1.5 text-xs font-semibold rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-all">
+                        <i class="fas fa-bullseye mr-1.5"></i>Tujuan
+                    </button>
+                    <button onclick="switchSection('materi')" id="nav-materi" class="nav-btn px-4 py-1.5 text-xs font-semibold rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-all">
+                        <i class="fas fa-book-open mr-1.5"></i>Uraian Materi
+                    </button>
+                    <button onclick="switchSection('latihan')" id="nav-latihan" class="nav-btn px-4 py-1.5 text-xs font-semibold rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-all">
+                        <i class="fas fa-pencil-alt mr-1.5"></i>Latihan
+                    </button>
+                    <button onclick="switchSection('evaluasi')" id="nav-evaluasi" class="nav-btn px-4 py-1.5 text-xs font-semibold rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-all">
+                        <i class="fas fa-clipboard-check mr-1.5"></i>Evaluasi
+                    </button>
+                </nav>
+                
+                <!-- Quick Controls -->
+                <div class="flex items-center gap-2">
+                    <button onclick="toggleAudio()" id="audioBtn" class="w-9 h-9 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg flex items-center justify-center transition-all">
+                        <i class="fas fa-volume-up"></i>
+                    </button>
+                    <button onclick="resetApp()" class="w-9 h-9 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg flex items-center justify-center transition-all" title="Reset Semua Progres">
+                        <i class="fas fa-sync-alt"></i>
+                    </button>
+                </div>
+            </header>
+
+            <!-- MAIN WORKSPACE -->
+            <main class="flex-1 overflow-hidden relative flex z-0">
+
+                <!-- 1. SECTION: HOME / BERANDA -->
+                <section id="sec-home" class="absolute inset-0 p-8 flex flex-col md:flex-row items-center justify-between gap-8 transition-all duration-300">
+                    <div class="flex-1 space-y-4 text-left">
+                        <span class="bg-indigo-900/60 text-indigo-300 text-xs px-3 py-1.5 rounded-full font-bold border border-indigo-700/40">
+                            Fase E - Matematika SMA/MA
+                        </span>
+                        <h2 class="text-3xl md:text-4xl font-extrabold text-white leading-tight">
+                            Eksplorasi Dunia <br>
+                            <span class="bg-gradient-to-r from-cyan-400 via-indigo-400 to-purple-400 bg-clip-text text-transparent">Matematika Eksponen</span>
+                        </h2>
+                        <p class="text-slate-300 text-sm max-w-lg leading-relaxed">
+                            Materi interaktif tentang pangkat bilangan bulat dan pecahan. Didesain secara adaptif untuk melatih kemampuan berpikir kritis dan numerasi matematis Anda.
+                        </p>
+                        <div class="flex items-center gap-4 pt-2">
+                            <button onclick="switchSection('tujuan')" class="px-6 py-3 bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 text-white rounded-xl font-bold text-sm shadow-lg shadow-indigo-500/20 flex items-center gap-2 transition-transform transform hover:scale-[1.03]">
+                                Mulai Belajar <i class="fas fa-arrow-right"></i>
+                            </button>
+                            <button onclick="switchSection('materi')" class="px-5 py-3 bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white rounded-xl font-semibold text-sm transition-all border border-slate-700">
+                                Jelajahi Materi
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Decorative Graphic with dynamic math signs -->
+                    <div class="flex-1 flex justify-center relative select-none">
+                        <div class="w-64 h-64 md:w-80 md:h-80 bg-gradient-to-br from-indigo-500/20 to-purple-500/20 rounded-full border border-indigo-500/30 flex items-center justify-center relative animate-pulse">
+                            <div class="absolute text-indigo-400 text-4xl font-black top-8 left-8 transform -rotate-12">\(a^n\)</div>
+                            <div class="absolute text-pink-400 text-3xl font-black bottom-12 left-10 transform rotate-12">\(a^{\frac{m}{n}}\)</div>
+                            <div class="absolute text-cyan-400 text-5xl font-black top-16 right-12 transform rotate-6">\(a^0 = 1\)</div>
+                            <div class="absolute text-purple-400 text-3xl font-black bottom-6 right-16">\(a^{-n}\)</div>
+                            <!-- Centered logo block -->
+                            <div class="w-40 h-40 bg-slate-900 border border-slate-700 rounded-3xl flex flex-col items-center justify-center shadow-2xl p-4">
+                                <span class="text-slate-400 text-[10px] uppercase font-bold tracking-widest mb-1">Penyusun</span>
+                                <span class="text-white text-center font-extrabold text-sm leading-tight text-indigo-300">Jumiati, S.Pd, M.Pd.</span>
+                                <div class="w-8 h-1 bg-indigo-500 rounded-full mt-2"></div>
+                                <span class="text-slate-500 text-[9px] mt-1">NIP. 1978...</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 2. SECTION: TUJUAN PEMBELAJARAN -->
+                <section id="sec-tujuan" class="absolute inset-0 p-8 flex flex-col justify-between transition-all duration-300 hidden">
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-3">
+                            <span class="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center border border-indigo-500/20">
+                                <i class="fas fa-bullseye text-lg"></i>
+                            </span>
+                            <div>
+                                <h3 class="text-xl font-bold text-white">Tujuan Pembelajaran</h3>
+                                <p class="text-xs text-slate-400">Kompetensi yang akan dicapai pada Fase E</p>
+                            </div>
+                        </div>
+
+                        <!-- Card grid representing the flow of goals -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4">
+                            <!-- Main Target -->
+                            <div class="bg-gradient-to-r from-slate-900 to-indigo-950/40 border border-indigo-500/20 rounded-2xl p-6 relative overflow-hidden group">
+                                <div class="absolute right-0 top-0 translate-x-4 -translate-y-4 opacity-5 text-indigo-400 group-hover:scale-110 transition-transform">
+                                    <i class="fas fa-bullseye text-9xl"></i>
+                                </div>
+                                <span class="bg-indigo-500 text-white text-[10px] font-bold px-2 py-1 rounded-md">CAPAIAN UTAMA</span>
+                                <p class="text-white font-medium mt-3 leading-relaxed text-base">
+                                    "Peserta didik dapat <strong class="text-indigo-300 underline decoration-indigo-400 underline-offset-4">menentukan eksponen pangkat bilangan bulat dan pecahan</strong>."
+                                </p>
+                                <div class="mt-4 flex items-center gap-2 text-xs text-indigo-400">
+                                    <i class="fas fa-check-circle"></i> Sesuai Alur Tujuan Pembelajaran Kurikulum Merdeka
+                                </div>
+                            </div>
+
+                            <!-- Detail Breakdown Targets -->
+                            <div class="space-y-3">
+                                <div class="bg-slate-900/60 border border-slate-800 rounded-xl p-4 flex items-start gap-3">
+                                    <span class="w-7 h-7 bg-emerald-500/10 text-emerald-400 rounded-lg flex items-center justify-center font-bold text-xs">1</span>
+                                    <div>
+                                        <h4 class="text-xs font-bold text-slate-200">Pangkat Bilangan Bulat</h4>
+                                        <p class="text-slate-400 text-[11px] mt-0.5 leading-relaxed">Menganalisis sifat-sifat eksponen untuk menyederhanakan pangkat bilangan bulat positif, negatif, dan nol.</p>
+                                    </div>
+                                </div>
+                                <div class="bg-slate-900/60 border border-slate-800 rounded-xl p-4 flex items-start gap-3">
+                                    <span class="w-7 h-7 bg-purple-500/10 text-purple-400 rounded-lg flex items-center justify-center font-bold text-xs">2</span>
+                                    <div>
+                                        <h4 class="text-xs font-bold text-slate-200">Pangkat Bilangan Pecahan</h4>
+                                        <p class="text-slate-400 text-[11px] mt-0.5 leading-relaxed">Menghubungkan bentuk akar dengan eksponen pangkat pecahan untuk mempermudah perhitungan aljabar.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Navigation Footer inside section -->
+                    <div class="flex justify-between items-center border-t border-slate-800 pt-4">
+                        <button onclick="switchSection('home')" class="text-xs text-slate-400 hover:text-white flex items-center gap-1">
+                            <i class="fas fa-arrow-left"></i> Kembali ke Beranda
+                        </button>
+                        <button onclick="switchSection('materi')" class="px-5 py-2 bg-indigo-600 hover:bg-indigo-500 text-white font-bold rounded-lg text-xs flex items-center gap-1.5 shadow-md">
+                            Pelajari Materi <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </section>
+
+                <!-- 3. SECTION: URAIAN MATERI -->
+                <section id="sec-materi" class="absolute inset-0 p-6 flex flex-col justify-between transition-all duration-300 hidden">
+                    <div class="flex-1 flex flex-col md:flex-row gap-6 overflow-hidden">
+                        
+                        <!-- Left Sub-navigation for Materi -->
+                        <div class="w-full md:w-52 flex md:flex-col gap-1.5 md:border-r border-slate-800 pr-0 md:pr-4">
+                            <span class="text-slate-500 text-[10px] font-bold tracking-wider hidden md:block mb-1">DAFTAR SUB-MATERI</span>
+                            <button onclick="showSubMateri('def')" id="sub-def" class="sub-materi-btn w-full text-left px-3 py-2 rounded-lg text-xs font-semibold bg-indigo-600 text-white flex items-center justify-between">
+                                <span>1. Definisi & Sifat</span> <i class="fas fa-chevron-right text-[10px]"></i>
+                            </button>
+                            <button onclick="showSubMateri('bulat')" id="sub-bulat" class="sub-materi-btn w-full text-left px-3 py-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-white hover:bg-slate-900 flex items-center justify-between">
+                                <span>2. Pangkat Bulat</span> <i class="fas fa-chevron-right text-[10px]"></i>
+                            </button>
+                            <button onclick="showSubMateri('pecahan')" id="sub-pecahan" class="sub-materi-btn w-full text-left px-3 py-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-white hover:bg-slate-900 flex items-center justify-between">
+                                <span>3. Pangkat Pecahan</span> <i class="fas fa-chevron-right text-[10px]"></i>
+                            </button>
+                            <button onclick="showSubMateri('sim')" id="sub-sim" class="sub-materi-btn w-full text-left px-3 py-2 rounded-lg text-xs font-semibold text-amber-400 hover:bg-slate-900 flex items-center justify-between">
+                                <span>⚡ Eksplorator Alat</span> <i class="fas fa-terminal text-[10px]"></i>
+                            </button>
+                        </div>
+
+                        <!-- Right Content Area of Materi -->
+                        <div class="flex-1 overflow-y-auto custom-scroll pr-2 text-slate-300 text-sm space-y-4">
+                            
+                            <!-- SUB-MATERI 1: DEFINISI & SIFAT -->
+                            <div id="materi-def" class="materi-pane space-y-4">
+                                <h4 class="text-white font-bold text-base flex items-center gap-2">
+                                    <span class="w-6 h-6 rounded-md bg-indigo-500/20 text-indigo-400 flex items-center justify-center text-xs">A</span>
+                                    Definisi & Sifat Eksponen
+                                </h4>
+                                <p class="leading-relaxed text-xs">
+                                    Secara umum, eksponen atau perpangkatan didefinisikan sebagai perkalian berulang dari bilangan yang sama sebanyak jumlah pangkatnya.
+                                </p>
+                                <div class="bg-slate-900 border border-indigo-500/10 rounded-xl p-4 flex justify-between items-center">
+                                    <div class="space-y-1">
+                                        <span class="text-indigo-400 font-bold text-xs uppercase tracking-wide">Rumus Dasar</span>
+                                        <p class="text-white text-lg font-mono">\(a^n = a \times a \times a \times \dots \times a\)</p>
+                                        <p class="text-[10px] text-slate-400">sebanyak \(n\) kali perkalian</p>
+                                    </div>
+                                    <div class="text-[11px] text-slate-400 border-l border-slate-800 pl-4 space-y-1">
+                                        <p><strong class="text-white">\(a\)</strong> = Bilangan pokok (basis)</p>
+                                        <p><strong class="text-white">\(n\)</strong> = Besar pangkat (eksponen)</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="space-y-2">
+                                    <h5 class="text-xs font-bold text-white uppercase tracking-wider text-indigo-400">8 Sifat Utama Eksponen</h5>
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                                        <div class="bg-slate-900/60 p-2.5 rounded-lg border border-slate-800">
+                                            1. \(a^m \times a^n = a^{m+n}\)
+                                        </div>
+                                        <div class="bg-slate-900/60 p-2.5 rounded-lg border border-slate-800">
+                                            2. \(\frac{a^m}{a^n} = a^{m-n}\)
+                                        </div>
+                                        <div class="bg-slate-900/60 p-2.5 rounded-lg border border-slate-800">
+                                            3. \((a^m)^n = a^{m \times n}\)
+                                        </div>
+                                        <div class="bg-slate-900/60 p-2.5 rounded-lg border border-slate-800">
+                                            4. \((a \cdot b)^n = a^n \cdot b^n\)
+                                        </div>
+                                        <div class="bg-slate-900/60 p-2.5 rounded-lg border border-slate-800">
+                                            5. \((\frac{a}{b})^n = \frac{a^n}{b^n}\)
+                                        </div>
+                                        <div class="bg-slate-900/60 p-2.5 rounded-lg border border-slate-800">
+                                            6. \(a^0 = 1\) (dengan \(a \neq 0\))
+                                        </div>
+                                        <div class="bg-slate-900/60 p-2.5 rounded-lg border border-slate-800">
+                                            7. \(a^{-n} = \frac{1}{a^n}\)
+                                        </div>
+                                        <div class="bg-slate-900/60 p-2.5 rounded-lg border border-slate-800">
+                                            8. \(a^{\frac{m}{n}} = \sqrt[n]{a^m}\)
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- SUB-MATERI 2: PANGKAT BULAT -->
+                            <div id="materi-bulat" class="materi-pane space-y-4 hidden">
+                                <h4 class="text-white font-bold text-base flex items-center gap-2">
+                                    <span class="w-6 h-6 rounded-md bg-purple-500/20 text-purple-400 flex items-center justify-center text-xs">B</span>
+                                    Eksponen Pangkat Bilangan Bulat
+                                </h4>
+                                <p class="leading-relaxed text-xs text-slate-400">
+                                    Pangkat bilangan bulat dapat berupa bilangan bulat positif, nol, atau bilangan bulat negatif.
+                                </p>
+
+                                <div class="space-y-3">
+                                    <div class="bg-slate-900/70 p-3.5 border-l-4 border-purple-500 rounded-r-xl">
+                                        <span class="text-purple-400 font-bold text-[11px] block">1. Pangkat Nol (\(a^0 = 1\))</span>
+                                        <p class="text-xs mt-1">Setiap bilangan real bukan nol jika dipangkatkan dengan nol hasilnya adalah 1.</p>
+                                        <p class="text-[10px] text-slate-400 font-mono mt-1">Contoh: \(5^0 = 1, (-100)^0 = 1\)</p>
+                                    </div>
+
+                                    <div class="bg-slate-900/70 p-3.5 border-l-4 border-indigo-500 rounded-r-xl">
+                                        <span class="text-indigo-400 font-bold text-[11px] block">2. Pangkat Negatif (\(a^{-n} = \frac{1}{a^n}\))</span>
+                                        <p class="text-xs mt-1">Eksponen negatif menunjukkan bahwa basis diubah posisinya menjadi pembagi (pembilang menjadi penyebut) untuk membuat pangkatnya bernilai positif.</p>
+                                        <p class="text-[10px] text-slate-400 font-mono mt-1">Contoh: \(2^{-3} = \frac{1}{2^3} = \frac{1}{8}\)</p>
+                                    </div>
+                                    
+                                    <div class="bg-slate-900/70 p-3.5 border-l-4 border-emerald-500 rounded-r-xl">
+                                        <span class="text-emerald-400 font-bold text-[11px] block">Contoh Penerapan Sifat</span>
+                                        <p class="text-xs mt-1">Sederhanakan bentuk \(\frac{x^{-3} y^4}{x^2 y^{-1}}\):</p>
+                                        <p class="text-xs font-mono mt-1 text-white bg-slate-950 p-2 rounded border border-slate-800">
+                                            \(\frac{x^{-3} y^4}{x^2 y^{-1}} = x^{-3 - 2} \cdot y^{4 - (-1)} = x^{-5} y^5 = \frac{y^5}{x^5}\)
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- SUB-MATERI 3: PANGKAT PECAHAN -->
+                            <div id="materi-pecahan" class="materi-pane space-y-4 hidden">
+                                <h4 class="text-white font-bold text-base flex items-center gap-2">
+                                    <span class="w-6 h-6 rounded-md bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xs">C</span>
+                                    Eksponen Pangkat Pecahan & Bentuk Akar
+                                </h4>
+                                <p class="leading-relaxed text-xs">
+                                    Pangkat pecahan merupakan representasi lain dari bentuk akar. Jika Anda melihat bilangan dengan eksponen pecahan, itu artinya Anda sedang berhadapan dengan operasi penarikan akar.
+                                </p>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div class="bg-slate-900 p-4 rounded-xl border border-slate-800 flex flex-col justify-between">
+                                        <span class="text-emerald-400 text-xs font-bold block mb-2">Bentuk Dasar</span>
+                                        <span class="text-white font-mono text-2xl self-center my-2">\(a^{\frac{m}{n}} = \sqrt[n]{a^m}\)</span>
+                                        <p class="text-[10px] text-slate-400">dengan \(a > 0\), serta \(m, n\) adalah bilangan bulat (\(n > 1\)).</p>
+                                    </div>
+
+                                    <div class="bg-slate-900 p-4 rounded-xl border border-slate-800 space-y-2">
+                                        <span class="text-cyan-400 text-xs font-bold block">Contoh Perhitungan:</span>
+                                        <div class="space-y-1.5 text-xs font-mono text-slate-300">
+                                            <p>1. \(8^{\frac{2}{3}} = \sqrt[3]{8^2} = \sqrt[3]{64} = 4\)</p>
+                                            <p class="text-slate-500 text-[10px]">Atau dengan menyederhanakan basis:</p>
+                                            <p>2. \(8^{\frac{2}{3}} = (2^3)^{\frac{2}{3}} = 2^{3 \times \frac{2}{3}} = 2^2 = 4\)</p>
+                                            <p>3. \(16^{\frac{3}{4}} = (2^4)^{\frac{3}{4}} = 2^{4 \times \frac{3}{4}} = 2^3 = 8\)</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- SUB-MATERI 4: SIMULATOR KALKULATOR INTERAKTIF -->
+                            <div id="materi-sim" class="materi-pane space-y-4 hidden">
+                                <h4 class="text-white font-bold text-base flex items-center gap-2">
+                                    <span class="w-6 h-6 rounded-md bg-amber-500/20 text-amber-400 flex items-center justify-center text-xs">⚡</span>
+                                    Alat Eksplorasi Eksponen Interaktif
+                                </h4>
+                                <p class="text-slate-300 text-xs">
+                                    Ubah basis dan eksponen di bawah ini untuk melihat hasil perhitungan dan pola pengerjaannya secara otomatis!
+                                </p>
+
+                                <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <!-- Inputs -->
+                                    <div class="space-y-3">
+                                        <div>
+                                            <label class="block text-slate-400 text-[10px] font-bold uppercase tracking-wide mb-1">Bilangan Pokok / Basis (\(a\))</label>
+                                            <div class="flex gap-2">
+                                                <input type="range" id="expBaseSlider" min="2" max="10" value="2" oninput="calculateExp()" class="w-full h-1 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-indigo-500 mt-2">
+                                                <span id="expBaseVal" class="bg-slate-800 text-white px-2.5 py-0.5 rounded font-mono text-xs font-bold">2</span>
+                                            </div>
+                                        </div>
+                                        <div>
+                                            <label class="block text-slate-400 text-[10px] font-bold uppercase tracking-wide mb-1">Eksponen / Pangkat (\(n\))</label>
+                                            <div class="flex gap-2">
+                                                <input type="range" id="expPowerSlider" min="-4" max="8" value="3" oninput="calculateExp()" class="w-full h-1 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-indigo-500 mt-2">
+                                                <span id="expPowerVal" class="bg-slate-800 text-white px-2.5 py-0.5 rounded font-mono text-xs font-bold">3</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Output Panel -->
+                                    <div class="bg-slate-950 rounded-lg p-3.5 flex flex-col justify-between border border-slate-800 min-h-[100px]">
+                                        <div class="text-[10px] text-slate-500 font-bold uppercase">Proses dan Hasil</div>
+                                        <div class="text-center my-2">
+                                            <span id="expMathShow" class="text-white text-lg font-mono font-bold">\(2^3\)</span>
+                                            <span class="text-slate-400 mx-2">=</span>
+                                            <span id="expResultShow" class="text-emerald-400 font-bold text-lg font-mono">8</span>
+                                        </div>
+                                        <div id="expDetailShow" class="text-[10px] text-slate-400 text-center font-serif italic">
+                                            Perkalian berulang: 2 × 2 × 2
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- Navigation Footer inside section -->
+                    <div class="flex justify-between items-center border-t border-slate-800 pt-4 mt-2">
+                        <button onclick="switchSection('tujuan')" class="text-xs text-slate-400 hover:text-white flex items-center gap-1">
+                            <i class="fas fa-arrow-left"></i> Lihat Tujuan Pembelajaran
+                        </button>
+                        <button onclick="switchSection('latihan')" class="px-5 py-2 bg-indigo-600 hover:bg-indigo-500 text-white font-bold rounded-lg text-xs flex items-center gap-1.5 shadow-md">
+                            Mulai Latihan <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </section>
+
+                <!-- 4. SECTION: LATIHAN SOAL INTERAKTIF (5 SOAL BERAGAM TIPE) -->
+                <section id="sec-latihan" class="absolute inset-0 p-6 flex flex-col justify-between transition-all duration-300 hidden">
+                    <div class="flex-1 flex flex-col overflow-hidden">
+                        
+                        <!-- Header & Progress Bar -->
+                        <div class="flex justify-between items-center mb-3">
+                            <div class="flex items-center gap-2">
+                                <span class="bg-indigo-500/10 text-indigo-400 p-2 rounded-lg text-xs"><i class="fas fa-pencil-alt"></i></span>
+                                <div>
+                                    <h3 class="text-sm font-bold text-white">Latihan Soal Interaktif</h3>
+                                    <p class="text-[10px] text-slate-400">Kerjakan 5 tipe soal eksponen yang beragam</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-[11px] text-slate-400 font-semibold">Progres Latihan:</span>
+                                <div class="flex gap-1" id="latihanProgressDots">
+                                    <!-- Dots generated by JS -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Latihan Workspace Pane (Dynamic per question) -->
+                        <div class="flex-1 bg-slate-900/60 border border-slate-800/80 rounded-2xl p-5 overflow-y-auto custom-scroll relative flex flex-col justify-between">
+                            
+                            <div id="latihan-content" class="space-y-4">
+                                <!-- Dynamic Question Content will be injected here by script -->
+                            </div>
+
+                            <!-- Actions & Feedback for Latihan -->
+                            <div class="mt-4 flex items-center justify-between border-t border-slate-800/80 pt-3">
+                                <div id="latihan-feedback" class="text-xs font-semibold flex items-center gap-1.5 opacity-0 transition-all">
+                                    <!-- Feedback Text -->
+                                </div>
+                                <div class="flex gap-2">
+                                    <button id="latihanCheckBtn" onclick="checkLatihanAnswer()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-lg text-xs transition-all flex items-center gap-1">
+                                        Periksa <i class="fas fa-check-circle"></i>
+                                    </button>
+                                    <button id="latihanNextBtn" onclick="nextLatihanQuestion()" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white font-bold rounded-lg text-xs transition-all flex items-center gap-1 hidden">
+                                        Lanjut <i class="fas fa-arrow-right"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- Footer of Latihan Section -->
+                    <div class="flex justify-between items-center border-t border-slate-800 pt-3 mt-3">
+                        <button onclick="switchSection('materi')" class="text-xs text-slate-400 hover:text-white flex items-center gap-1">
+                            <i class="fas fa-arrow-left"></i> Baca Materi Lagi
+                        </button>
+                        <button onclick="switchSection('evaluasi')" class="px-4 py-1.5 bg-indigo-600/20 hover:bg-indigo-600 text-indigo-300 hover:text-white font-bold rounded-lg text-xs flex items-center gap-1.5 transition-all">
+                            Menuju Evaluasi <i class="fas fa-clipboard-check"></i>
+                        </button>
+                    </div>
+                </section>
+
+                <!-- 5. SECTION: EVALUASI (5 PILIHAN GANDA, 5 OPSI) -->
+                <section id="sec-evaluasi" class="absolute inset-0 p-6 flex flex-col justify-between transition-all duration-300 hidden">
+                    
+                    <!-- Pre-quiz Splash Screen -->
+                    <div id="eval-splash" class="absolute inset-0 flex flex-col items-center justify-center p-8 text-center space-y-4">
+                        <div class="w-16 h-16 rounded-full bg-indigo-500/10 text-indigo-400 flex items-center justify-center text-2xl border border-indigo-500/20 shadow-lg">
+                            <i class="fas fa-clipboard-check"></i>
+                        </div>
+                        <div class="space-y-1">
+                            <h3 class="text-xl font-bold text-white">Evaluasi Pembelajaran Eksponen</h3>
+                            <p class="text-xs text-slate-400 max-w-md">Kuis mandiri berisi 5 soal Pilihan Ganda (opsi A-E) untuk mengukur kompetensi pemahaman pangkat bulat dan pecahan.</p>
+                        </div>
+                        <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 max-w-sm w-full text-left text-xs text-slate-400 space-y-1.5">
+                            <p><i class="fas fa-info-circle text-indigo-400 mr-1.5"></i> Terdiri dari 5 soal matematika Fase E.</p>
+                            <p><i class="fas fa-info-circle text-indigo-400 mr-1.5"></i> Masing-masing memiliki 5 pilihan opsi jawaban.</p>
+                            <p><i class="fas fa-info-circle text-indigo-400 mr-1.5"></i> Nilai Kriteria Ketercapaian (KKTP) minimal adalah 75.</p>
+                        </div>
+                        <button onclick="startEvaluation()" class="px-6 py-2.5 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white rounded-xl font-bold text-xs shadow-lg shadow-emerald-500/20 transition-transform transform hover:scale-[1.03]">
+                            Mulai Evaluasi Sekarang <i class="fas fa-play ml-1"></i>
+                        </button>
+                    </div>
+
+                    <!-- Evaluation Quiz Engine -->
+                    <div id="eval-quiz" class="hidden flex-1 flex flex-col overflow-hidden">
+                        
+                        <!-- Quiz Header -->
+                        <div class="flex justify-between items-center mb-3">
+                            <div class="flex items-center gap-2">
+                                <span class="bg-emerald-500/10 text-emerald-400 px-3 py-1 rounded-lg text-xs font-bold">SOAL <span id="evalCurrentIndex">1</span>/5</span>
+                                <h3 class="text-xs font-bold text-white">Evaluasi Mandiri</h3>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <span class="text-xs text-slate-400" id="evalTimeDisplay"><i class="far fa-hourglass mr-1.5"></i>00:00</span>
+                                <div class="w-24 bg-slate-800 rounded-full h-1.5">
+                                    <div id="evalProgressBar" class="bg-emerald-500 h-1.5 rounded-full transition-all" style="width: 20%;"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Quiz Content -->
+                        <div class="flex-1 bg-slate-900/60 border border-slate-800 rounded-xl p-4 overflow-y-auto custom-scroll flex flex-col md:flex-row gap-6">
+                            
+                            <!-- Question side -->
+                            <div class="flex-1 flex flex-col justify-center space-y-4">
+                                <div class="p-3 bg-slate-950/60 rounded-xl border border-slate-800">
+                                    <p class="text-slate-200 text-sm leading-relaxed font-medium" id="evalQuestionText">
+                                        <!-- Question will be injected here -->
+                                    </p>
+                                </div>
+                                <div class="p-3 bg-indigo-950/20 border border-indigo-500/10 rounded-xl hidden" id="hintBox">
+                                    <span class="text-[10px] text-indigo-400 font-bold block mb-1">🔍 Petunjuk Guru Jumiati:</span>
+                                    <p class="text-xs text-slate-300" id="hintText"></p>
+                                </div>
+                            </div>
+
+                            <!-- Options side (A - E) -->
+                            <div class="w-full md:w-[280px] flex flex-col gap-2 justify-center">
+                                <button onclick="selectEvalOption('A')" id="opt-A" class="eval-opt-btn w-full text-left px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-850 text-xs font-semibold text-slate-300 border border-slate-800 hover:border-indigo-500/50 transition-all flex items-start gap-2.5">
+                                    <span class="bg-slate-800 text-slate-400 px-1.5 py-0.5 rounded text-[10px] font-bold">A</span>
+                                    <span class="opt-text flex-1">Option A text</span>
+                                </button>
+                                <button onclick="selectEvalOption('B')" id="opt-B" class="eval-opt-btn w-full text-left px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-850 text-xs font-semibold text-slate-300 border border-slate-800 hover:border-indigo-500/50 transition-all flex items-start gap-2.5">
+                                    <span class="bg-slate-800 text-slate-400 px-1.5 py-0.5 rounded text-[10px] font-bold">B</span>
+                                    <span class="opt-text flex-1">Option B text</span>
+                                </button>
+                                <button onclick="selectEvalOption('C')" id="opt-C" class="eval-opt-btn w-full text-left px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-850 text-xs font-semibold text-slate-300 border border-slate-800 hover:border-indigo-500/50 transition-all flex items-start gap-2.5">
+                                    <span class="bg-slate-800 text-slate-400 px-1.5 py-0.5 rounded text-[10px] font-bold">C</span>
+                                    <span class="opt-text flex-1">Option C text</span>
+                                </button>
+                                <button onclick="selectEvalOption('D')" id="opt-D" class="eval-opt-btn w-full text-left px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-850 text-xs font-semibold text-slate-300 border border-slate-800 hover:border-indigo-500/50 transition-all flex items-start gap-2.5">
+                                    <span class="bg-slate-800 text-slate-400 px-1.5 py-0.5 rounded text-[10px] font-bold">D</span>
+                                    <span class="opt-text flex-1">Option D text</span>
+                                </button>
+                                <button onclick="selectEvalOption('E')" id="opt-E" class="eval-opt-btn w-full text-left px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-850 text-xs font-semibold text-slate-300 border border-slate-800 hover:border-indigo-500/50 transition-all flex items-start gap-2.5">
+                                    <span class="bg-slate-800 text-slate-400 px-1.5 py-0.5 rounded text-[10px] font-bold">E</span>
+                                    <span class="opt-text flex-1">Option E text</span>
+                                </button>
+                            </div>
+
+                        </div>
+
+                        <!-- Action controls -->
+                        <div class="mt-3 flex items-center justify-end">
+                            <button id="evalSubmitBtn" onclick="submitEvalQuestion()" class="px-5 py-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl text-xs transition-all flex items-center gap-1 shadow-md disabled:opacity-40 disabled:cursor-not-allowed" disabled>
+                                Simpan & Lanjut <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+
+                    </div>
+
+                    <!-- Evaluasi Result Screen -->
+                    <div id="eval-result" class="hidden flex-1 flex flex-col items-center justify-center p-4 space-y-4 text-center">
+                        <div id="resultCircle" class="w-20 h-20 rounded-full flex items-center justify-center text-2xl font-black text-white shadow-xl relative">
+                            <!-- Injected Score Percentage -->
+                        </div>
+                        <div class="space-y-1">
+                            <h3 id="resultTitle" class="text-lg font-bold text-white">Evaluasi Selesai</h3>
+                            <p id="resultFeedback" class="text-xs text-slate-400 max-w-md">Hasil evaluasi Anda telah tercatat.</p>
+                        </div>
+                        
+                        <div class="grid grid-cols-2 gap-4 max-w-sm w-full">
+                            <div class="bg-slate-900 border border-slate-800 rounded-xl p-3 text-center">
+                                <span class="text-[10px] text-slate-500 font-bold block">SOAL BENAR</span>
+                                <span class="text-emerald-400 text-lg font-mono font-bold" id="resultCorrectCount">0 / 5</span>
+                            </div>
+                            <div class="bg-slate-900 border border-slate-800 rounded-xl p-3 text-center">
+                                <span class="text-[10px] text-slate-500 font-bold block">STATUS</span>
+                                <span class="text-white text-xs font-bold px-2 py-0.5 rounded inline-block mt-1" id="resultStatusLabel">LULUS</span>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-2">
+                            <button onclick="resetEvaluation()" class="px-5 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold rounded-lg text-xs transition-all flex items-center gap-1.5">
+                                <i class="fas fa-sync-alt"></i> Evaluasi Ulang
+                            </button>
+                            <button onclick="switchSection('materi')" class="px-5 py-2 bg-indigo-600 hover:bg-indigo-500 text-white font-bold rounded-lg text-xs transition-all flex items-center gap-1.5">
+                                <i class="fas fa-book-open"></i> Pelajari Materi
+                            </button>
+                        </div>
+                    </div>
+
+                </section>
+
+            </main>
+
+            <!-- FOOTER BAR -->
+            <footer class="h-10 bg-slate-900 border-t border-slate-850 flex items-center justify-between px-6 z-10 text-[10px] text-slate-500">
+                <p>&copy; 2026. Kurikulum Merdeka - SMA Fase E.</p>
+                <p>Media Pembelajaran Interaktif Eksponen | Oleh Jumiati, S.Pd, M.Pd.</p>
+            </footer>
+
+        </div>
+    </div>
+
+    <!-- App Sound Effects -->
+    <audio id="snd-click" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-84.wav" preload="auto"></audio>
+    <audio id="snd-correct" src="https://assets.mixkit.co/active_storage/sfx/1435/1435-84.wav" preload="auto"></audio>
+    <audio id="snd-wrong" src="https://assets.mixkit.co/active_storage/sfx/2644/2644-84.wav" preload="auto"></audio>
+
+    <script>
+        // Sound configuration
+        let audioEnabled = true;
+        function playSfx(id) {
+            if(!audioEnabled) return;
+            const sfx = document.getElementById(id);
+            if(sfx) {
+                sfx.currentTime = 0;
+                sfx.play().catch(() => {});
+            }
+        }
+        function toggleAudio() {
+            audioEnabled = !audioEnabled;
+            const btn = document.getElementById('audioBtn');
+            btn.innerHTML = audioEnabled ? '<i class="fas fa-volume-up"></i>' : '<i class="fas fa-volume-mute"></i>';
+            btn.className = audioEnabled 
+                ? "w-9 h-9 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg flex items-center justify-center transition-all"
+                : "w-9 h-9 bg-red-950/40 text-red-400 rounded-lg flex items-center justify-center transition-all";
+        }
+
+        // Live Clock Tick
+        setInterval(() => {
+            const now = new Date();
+            const hrs = String(now.getHours()).padStart(2, '0');
+            const mins = String(now.getMinutes()).padStart(2, '0');
+            document.getElementById('liveClock').innerHTML = `<i class="far fa-clock mr-1"></i>${hrs}:${mins}`;
+        }, 1000);
+
+        // Core Navigation Control
+        function switchSection(sectionId) {
+            playSfx('snd-click');
+            
+            // Hide all sections
+            const sections = ['home', 'tujuan', 'materi', 'latihan', 'evaluasi'];
+            sections.forEach(sec => {
+                document.getElementById(`sec-${sec}`).classList.add('hidden');
+                
+                // Update nav button style
+                const btn = document.getElementById(`nav-${sec}`);
+                if (btn) {
+                    if (sec === sectionId) {
+                        btn.className = "nav-btn px-4 py-1.5 text-xs font-semibold rounded-lg bg-indigo-600 text-white shadow-md transition-all";
+                    } else {
+                        btn.className = "nav-btn px-4 py-1.5 text-xs font-semibold rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-all";
+                    }
+                }
+            });
+
+            // Show target section
+            document.getElementById(`sec-${sectionId}`).classList.remove('hidden');
+
+            // Hook inside material layout
+            if(sectionId === 'materi') {
+                showSubMateri('def');
+            } else if (sectionId === 'latihan') {
+                initLatihan();
+            }
+        }
+
+        // Sub-Materi Navigation (Left Panel inside Materi)
+        function showSubMateri(subId) {
+            playSfx('snd-click');
+            
+            // Hide all sub-panes
+            const subPanes = ['def', 'bulat', 'pecahan', 'sim'];
+            subPanes.forEach(pane => {
+                document.getElementById(`materi-${pane}`).classList.add('hidden');
+                const btn = document.getElementById(`sub-${pane}`);
+                btn.className = "sub-materi-btn w-full text-left px-3 py-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-white hover:bg-slate-900 flex items-center justify-between";
+            });
+
+            // Show active pane
+            document.getElementById(`materi-${subId}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`sub-${subId}`);
+            if (subId === 'sim') {
+                activeBtn.className = "sub-materi-btn w-full text-left px-3 py-2 rounded-lg text-xs font-semibold bg-amber-500 text-slate-950 flex items-center justify-between font-bold";
+                calculateExp(); // Trigger initial calc
+            } else {
+                activeBtn.className = "sub-materi-btn w-full text-left px-3 py-2 rounded-lg text-xs font-semibold bg-indigo-600 text-white flex items-center justify-between";
+            }
+
+            // Re-render MathJax/KaTeX
+            renderMathInElement(document.getElementById(`materi-${subId}`), {
+                delimiters: [
+                    {left: '$$', right: '$$', display: true},
+                    {left: '$', right: '$', display: false},
+                    {left: '\\(', right: '\\)', display: false},
+                    {left: '\\[', right: '\\]', display: true}
+                ]
+            });
+        }
+
+        // Interactive Simulator Calculation
+        function calculateExp() {
+            const base = parseInt(document.getElementById('expBaseSlider').value);
+            const power = parseInt(document.getElementById('expPowerSlider').value);
+            
+            document.getElementById('expBaseVal').innerText = base;
+            document.getElementById('expPowerVal').innerText = power;
+
+            let resultVal = 0;
+            let processText = "";
+
+            if (power > 0) {
+                resultVal = Math.pow(base, power);
+                processText = Array(power).fill(base).join(" × ");
+            } else if (power === 0) {
+                resultVal = 1;
+                processText = "Setiap bilangan pokok non-nol berpangkat 0 bernilai 1";
+            } else {
+                // Negative power
+                const absPower = Math.abs(power);
+                const denom = Math.pow(base, absPower);
+                resultVal = `1 / ${denom} = ${(1/denom).toFixed(4)}`;
+                processText = `\\frac{1}{${base}^{${absPower}}} = \\frac{1}{${Array(absPower).fill(base).join(" \\times ")}}`;
+            }
+
+            // Update UI
+            const mathShow = document.getElementById('expMathShow');
+            mathShow.innerText = `${base}^{${power}}`;
+            
+            const resultShow = document.getElementById('expResultShow');
+            resultShow.innerText = resultVal;
+
+            const detailShow = document.getElementById('expDetailShow');
+            detailShow.innerHTML = `Langkah: \\(${processText}\\)`;
+
+            renderMathInElement(document.getElementById('materi-sim'), {
+                delimiters: [
+                    {left: '$$', right: '$$', display: true},
+                    {left: '$', right: '$', display: false},
+                    {left: '\\(', right: '\\)', display: false},
+                    {left: '\\[', right: '\\]', display: true}
+                ]
+            });
+        }
+
+        // ==========================================
+        // LATIHAN SOAL INTERAKTIF (5 SOAL BERAGAM TIPE)
+        // ==========================================
+        const latihanDatabase = [
+            {
+                type: 'match_sifat',
+                title: "Tipe 1: Pasangkan Sifat Eksponen",
+                desc: "Hubungkan formula eksponen di sebelah kiri dengan sifat perpangkatan yang benar di sebelah kanan.",
+                elements: [
+                    { id: 'm1', left: 'a^m \\times a^n', right: 'a^{m+n}', labelLeft: '\\(a^m \\times a^n\\)', labelRight: '\\(a^{m+n}\\)' },
+                    { id: 'm2', left: 'a^{-n}', right: '\\frac{1}{a^n}', labelLeft: '\\(a^{-n}\\)', labelRight: '\\(\\frac{1}{a^n}\\)' },
+                    { id: 'm3', left: '(a^m)^n', right: 'a^{m \\times n}', labelLeft: '\\((a^m)^n\\)', labelRight: '\\(a^{m \\times n}\\)' }
+                ],
+                userMap: {}, // format: left_id -> right_id
+                hint: "Gunakan sifat perkalian basis sama (jumlahkan pangkat) dan sifat pangkat negatif."
+            },
+            {
+                type: 'short_answer',
+                title: "Tipe 2: Isian Singkat",
+                desc: "Tentukan nilai bilangan pokok dari operasi pecahan pangkat berikut:",
+                questionText: "Berapakah nilai sederhana akhir dari perpangkatan pecahan: \\(8^{\\frac{2}{3}}\\)?",
+                placeholder: "Tuliskan angka hasil akhir",
+                correctAnswer: "4",
+                hint: "Ubah angka 8 menjadi bilangan berbasis pangkat 2, yakni \\(2^3\\), kemudian kalikan dengan eksponen pecahannya."
+            },
+            {
+                type: 'true_false',
+                title: "Tipe 3: Benar atau Salah",
+                desc: "Pahami konsep di bawah ini dengan seksama lalu pilihlah apakah pernyataan ini benar atau salah.",
+                questionText: "Pernyataan: Bentuk akar \\(\\sqrt{p^3}\\) jika diubah ke dalam pangkat pecahan pangkat menjadi \\(p^{\\frac{2}{3}}\\).",
+                options: [
+                    { value: 'true', label: 'Benar' },
+                    { value: 'false', label: 'Salah' }
+                ],
+                correctAnswer: 'false',
+                hint: "Ingat aturan umum: \\(\\sqrt[n]{a^m} = a^{\\frac{m}{n}}\\). Akar kuadrat biasa memiliki nilai indeks akar tak terlihat \\(n = 2\\)."
+            },
+            {
+                type: 'dropdown_completion',
+                title: "Tipe 4: Melengkapi Persamaan (Dropdown)",
+                desc: "Pilihlah opsi yang benar untuk mengisi bagian rumpang agar persamaannya sah.",
+                questionText: "Penyederhanaan: \\(\\frac{x^5 \\cdot y^{-2}}{x^2} = x^A \\cdot y^{-2}\\).",
+                dropdowns: [
+                    { id: 'dropA', label: "Berapakah nilai eksponen A?", options: ['2', '3', '7', '-3'], correct: '3' }
+                ],
+                hint: "Gunakan sifat pembagian pangkat: \\(\\frac{x^m}{x^n} = x^{m-n}\\)."
+            },
+            {
+                type: 'numeric_solver',
+                title: "Tipe 5: Pencari Solusi Pangkat",
+                desc: "Selesaikan persamaan eksponen sederhana ini:",
+                questionText: "Jika nilai dari persamaan eksponen adalah \\(3^x = 81\\), maka tentukan nilai \\(x\\) yang memenuhi!",
+                correctAnswer: "4",
+                hint: "Ubah angka 81 menjadi bentuk perpangkatan dengan bilangan pokok 3, yakni \\(3^? = 81\\)."
+            }
+        ];
+
+        let curLatihanIdx = 0;
+        let latihanScores = [false, false, false, false, false];
+
+        function initLatihan() {
+            curLatihanIdx = 0;
+            latihanScores = [false, false, false, false, false];
+            renderLatihanProgress();
+            renderLatihanQuestion();
+        }
+
+        function renderLatihanProgress() {
+            const container = document.getElementById('latihanProgressDots');
+            container.innerHTML = '';
+            latihanDatabase.forEach((q, idx) => {
+                const dot = document.createElement('span');
+                dot.className = `w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold border transition-all ${
+                    idx === curLatihanIdx 
+                        ? 'bg-indigo-600 text-white border-indigo-400 scale-110 shadow-md shadow-indigo-500/20' 
+                        : latihanScores[idx] 
+                            ? 'bg-emerald-950 text-emerald-400 border-emerald-800' 
+                            : 'bg-slate-900 text-slate-500 border-slate-800'
+                }`;
+                dot.innerText = idx + 1;
+                container.appendChild(dot);
+            });
+        }
+
+        function renderLatihanQuestion() {
+            const q = latihanDatabase[curLatihanIdx];
+            const content = document.getElementById('latihan-content');
+            
+            // Default reset buttons
+            document.getElementById('latihanCheckBtn').classList.remove('hidden');
+            document.getElementById('latihanNextBtn').classList.add('hidden');
+            const feedback = document.getElementById('latihan-feedback');
+            feedback.className = "text-xs font-semibold flex items-center gap-1.5 opacity-0 transition-all";
+
+            let html = `
+                <div>
+                    <span class="text-[10px] text-indigo-400 font-extrabold uppercase tracking-widest">${q.title}</span>
+                    <h4 class="text-white font-bold text-xs mt-1">${q.desc}</h4>
+                </div>
+            `;
+
+            if (q.type === 'match_sifat') {
+                html += `
+                    <div class="grid grid-cols-2 gap-4 mt-3 relative select-none">
+                        <!-- Left items -->
+                        <div class="space-y-2 flex flex-col justify-center">
+                            ${q.elements.map(item => `
+                                <div onclick="clickMatchLeft('${item.id}')" id="match-L-${item.id}" class="match-left-card bg-slate-950 p-2 border border-slate-800 rounded-lg text-center font-mono cursor-pointer hover:bg-slate-900 transition-all text-xs text-indigo-300">
+                                    ${item.labelLeft}
+                                </div>
+                            `).join('')}
+                        </div>
+                        <!-- Right items -->
+                        <div class="space-y-2 flex flex-col justify-center">
+                            ${q.elements.map(item => `
+                                <div onclick="clickMatchRight('${item.id}')" id="match-R-${item.id}" class="match-right-card bg-slate-950 p-2 border border-slate-800 rounded-lg text-center font-mono cursor-pointer hover:bg-slate-900 transition-all text-xs text-emerald-300">
+                                    ${item.labelRight}
+                                </div>
+                            `).sort(() => Math.random() - 0.5).join('')}
+                        </div>
+                    </div>
+                    <p class="text-[10px] text-slate-400 text-center italic mt-2"><i class="fas fa-mouse-pointer mr-1"></i> Klik kartu kiri terlebih dahulu, lalu klik kartu kanan untuk menjodohkan.</p>
+                `;
+                q.userMap = {}; // Reset state mapping
+            } 
+            else if (q.type === 'short_answer') {
+                html += `
+                    <div class="bg-slate-950 p-3 rounded-xl border border-slate-850 my-2 text-center text-sm font-semibold text-white">
+                        ${q.questionText}
+                    </div>
+                    <div class="max-w-xs mx-auto mt-2">
+                        <input type="text" id="latihanInputShort" placeholder="${q.placeholder}" class="w-full bg-slate-950 text-white font-mono text-center text-sm border border-slate-800 focus:border-indigo-500 rounded-xl py-2 px-4 outline-none transition-all">
+                    </div>
+                `;
+            }
+            else if (q.type === 'true_false') {
+                html += `
+                    <div class="bg-slate-950 p-3 rounded-xl border border-slate-850 my-2 text-center text-xs leading-relaxed text-slate-300">
+                        ${q.questionText}
+                    </div>
+                    <div class="flex justify-center gap-4 mt-3">
+                        <button onclick="selectTrueFalse('true')" id="tf-true" class="tf-btn px-6 py-2 bg-slate-950 border border-slate-800 hover:border-indigo-500/50 text-slate-300 rounded-xl text-xs font-bold transition-all">
+                            BENAR
+                        </button>
+                        <button onclick="selectTrueFalse('false')" id="tf-false" class="tf-btn px-6 py-2 bg-slate-950 border border-slate-800 hover:border-indigo-500/50 text-slate-300 rounded-xl text-xs font-bold transition-all">
+                            SALAH
+                        </button>
+                    </div>
+                `;
+                q.userSelection = null;
+            }
+            else if (q.type === 'dropdown_completion') {
+                html += `
+                    <div class="bg-slate-950 p-3 rounded-xl border border-slate-850 my-2 text-center text-xs leading-relaxed text-slate-300">
+                        ${q.questionText}
+                    </div>
+                    <div class="mt-3 flex justify-center items-center gap-3">
+                        ${q.dropdowns.map(drop => `
+                            <div class="flex flex-col items-center gap-1.5">
+                                <span class="text-[10px] text-slate-400 font-semibold">${drop.label}</span>
+                                <select id="${drop.id}" class="bg-slate-950 text-white border border-slate-850 font-mono rounded-lg px-3 py-1.5 outline-none focus:border-indigo-500 text-xs cursor-pointer">
+                                    <option value="" disabled selected>Pilih...</option>
+                                    ${drop.options.map(o => `<option value="${o}">A = ${o}</option>`).join('')}
+                                </select>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            }
+            else if (q.type === 'numeric_solver') {
+                html += `
+                    <div class="bg-slate-950 p-3 rounded-xl border border-slate-850 my-2 text-center text-sm font-semibold text-white">
+                        ${q.questionText}
+                    </div>
+                    <div class="max-w-xs mx-auto mt-2 flex gap-2">
+                        <span class="bg-slate-950 border border-slate-850 text-slate-400 px-3 py-2 rounded-xl text-xs font-mono font-semibold">x =</span>
+                        <input type="number" id="latihanInputNum" placeholder="Nilai x" class="w-full bg-slate-950 text-white font-mono text-center text-sm border border-slate-850 focus:border-indigo-500 rounded-xl py-2 px-4 outline-none transition-all">
+                    </div>
+                `;
+            }
+
+            content.innerHTML = html;
+
+            // Render Math inside Latihan
+            renderMathInElement(content, {
+                delimiters: [
+                    {left: '$$', right: '$$', display: true},
+                    {left: '$', right: '$', display: false},
+                    {left: '\\(', right: '\\)', display: false},
+                    {left: '\\[', right: '\\]', display: true}
+                ]
+            });
+        }
+
+        // --- Drag & Match Logic Helpers ---
+        let matchLeftSelected = null;
+        function clickMatchLeft(id) {
+            playSfx('snd-click');
+            // Remove selection state from other lefts
+            document.querySelectorAll('.match-left-card').forEach(card => {
+                card.classList.remove('border-indigo-500', 'bg-indigo-950/20');
+                card.classList.add('border-slate-800', 'bg-slate-950');
+            });
+
+            matchLeftSelected = id;
+            const selectedCard = document.getElementById(`match-L-${id}`);
+            selectedCard.classList.remove('border-slate-800', 'bg-slate-950');
+            selectedCard.classList.add('border-indigo-500', 'bg-indigo-950/20');
+        }
+
+        function clickMatchRight(id) {
+            if(!matchLeftSelected) {
+                // If clicked right without left selected, show dynamic mini message
+                const feedback = document.getElementById('latihan-feedback');
+                feedback.className = "text-xs font-semibold text-yellow-400 flex items-center gap-1.5 opacity-100";
+                feedback.innerHTML = `<i class="fas fa-info-circle"></i> Klik kartu kiri terlebih dahulu!`;
+                return;
+            }
+            playSfx('snd-click');
+
+            const q = latihanDatabase[curLatihanIdx];
+            q.userMap[matchLeftSelected] = id; // map leftId -> rightId
+
+            // Visually link them or highlight
+            const leftCard = document.getElementById(`match-L-${matchLeftSelected}`);
+            const rightCard = document.getElementById(`match-R-${id}`);
+
+            // Reset visual active
+            leftCard.classList.replace('border-indigo-500', 'border-emerald-500');
+            leftCard.classList.replace('bg-indigo-950/20', 'bg-emerald-950/20');
+            
+            // Mark right as mapped
+            rightCard.classList.replace('border-slate-800', 'border-emerald-500');
+            rightCard.classList.replace('bg-slate-950', 'bg-emerald-950/20');
+
+            // Reset matching pointer
+            matchLeftSelected = null;
+        }
+
+        // --- True/False Selection Helper ---
+        function selectTrueFalse(val) {
+            playSfx('snd-click');
+            const q = latihanDatabase[curLatihanIdx];
+            q.userSelection = val;
+
+            document.querySelectorAll('.tf-btn').forEach(btn => {
+                btn.className = "tf-btn px-6 py-2 bg-slate-950 border border-slate-800 hover:border-indigo-500/50 text-slate-300 rounded-xl text-xs font-bold transition-all";
+            });
+
+            const actBtn = document.getElementById(`tf-${val}`);
+            actBtn.className = "tf-btn px-6 py-2 bg-indigo-600 text-white border-indigo-400 rounded-xl text-xs font-bold transition-all shadow-md";
+        }
+
+        // --- CHECK & SUBMIT LATIHAN ANSWER ---
+        function checkLatihanAnswer() {
+            const q = latihanDatabase[curLatihanIdx];
+            let isCorrect = false;
+
+            if (q.type === 'match_sifat') {
+                // Verify map
+                isCorrect = true;
+                q.elements.forEach(el => {
+                    // key left id must map to same key (or its corresponding correct value)
+                    if(q.userMap[el.id] !== el.id) {
+                        isCorrect = false;
+                    }
+                });
+            }
+            else if (q.type === 'short_answer') {
+                const ans = document.getElementById('latihanInputShort').value.trim();
+                isCorrect = (ans === q.correctAnswer);
+            }
+            else if (q.type === 'true_false') {
+                isCorrect = (q.userSelection === q.correctAnswer);
+            }
+            else if (q.type === 'dropdown_completion') {
+                isCorrect = true;
+                q.dropdowns.forEach(drop => {
+                    const selectEl = document.getElementById(drop.id);
+                    if(!selectEl || selectEl.value !== drop.correct) {
+                        isCorrect = false;
+                    }
+                });
+            }
+            else if (q.type === 'numeric_solver') {
+                const ans = document.getElementById('latihanInputNum').value.trim();
+                isCorrect = (ans === q.correctAnswer);
+            }
+
+            // Set result score
+            latihanScores[curLatihanIdx] = isCorrect;
+            renderLatihanProgress();
+
+            // Feedback Display
+            const feedback = document.getElementById('latihan-feedback');
+            if (isCorrect) {
+                playSfx('snd-correct');
+                feedback.className = "text-xs font-semibold text-emerald-400 flex items-center gap-1.5 opacity-100";
+                feedback.innerHTML = `<i class="fas fa-check-circle"></i> Hebat! Jawaban Anda Benar.`;
+            } else {
+                playSfx('snd-wrong');
+                feedback.className = "text-xs font-semibold text-red-400 flex items-center gap-1.5 opacity-100";
+                feedback.innerHTML = `<i class="fas fa-times-circle"></i> Kurang Tepat. Petunjuk: ${q.hint}`;
+            }
+
+            // Lock check and show next
+            document.getElementById('latihanCheckBtn').classList.add('hidden');
+            document.getElementById('latihanNextBtn').classList.remove('hidden');
+        }
+
+        function nextLatihanQuestion() {
+            playSfx('snd-click');
+            if (curLatihanIdx < latihanDatabase.length - 1) {
+                curLatihanIdx++;
+                renderLatihanProgress();
+                renderLatihanQuestion();
+            } else {
+                // Done with all latihan, switch to evaluasi splash!
+                switchSection('evaluasi');
+            }
+        }
+
+        // ==========================================
+        // EVALUASI PEMBELAJARAN (5 SOAL PG PILIHAN OPSI A-E)
+        // ==========================================
+        const evaluasiDatabase = [
+            {
+                question: "Hasil dari sederhanan bentuk perpangkatan bulat \\(2^3 \\times 2^4 : 2^5\\) adalah...",
+                options: {
+                    A: "\\(2\\)",
+                    B: "\\(4\\)",
+                    C: "\\(8\\)",
+                    D: "\\(16\\)",
+                    E: "\\(32\\)"
+                },
+                correct: "B",
+                hint: "Gunakan aturan perkalian (tambah eksponen) dan pembagian (kurang eksponen): \\(2^{3+4-5}\\)."
+            },
+            {
+                question: "Bentuk pangkat positif paling sederhana dari bentuk pecahan aljabar \\(\\frac{24 a^3 b^{-2} c^5}{8 a^{-2} b^3 c}\\) adalah...",
+                options: {
+                    A: "\\(\\frac{3 a^5 c^4}{b^5}\\)",
+                    B: "\\(\\frac{3 a c^4}{b^5}\\)",
+                    C: "\\(\\frac{3 a^5 c^4}{b}\\)",
+                    D: "\\(\\frac{16 a^5 c^4}{b^5}\\)",
+                    E: "\\(\\frac{16 a c^4}{b}\\)"
+                },
+                correct: "A",
+                hint: "Bagi koefisien numerik \\(24/8 = 3\\). Kemudian kurangkan pangkat variabel pembilang dengan penyebut."
+            },
+            {
+                question: "Nilai eksak dari pengerjaan eksponen pecahan \\(125^{\\frac{2}{3}} - 27^{\\frac{1}{3}} + 16^{\\frac{3}{4}}\) adalah...",
+                options: {
+                    A: "\\(26\\)",
+                    B: "\\(28\\)",
+                    C: "\\(30\\)",
+                    D: "\\(32\\)",
+                    E: "\\(34\\)"
+                },
+                correct: "C",
+                hint: "Sederhanakan basis ke bilangan prima terpangkat terkecil: \\(125 = 5^3\\), \\(27 = 3^3\\), \\(16 = 2^4\\)."
+            },
+            {
+                question: "Jika diketahui nilai variabel \\(a = 8\\) dan \\(b = 25\\), maka tentukan nilai dari bentuk eksponen pecahan berikut \\(a^{\\frac{1}{3}} \\cdot b^{-\\frac{1}{2}}\\):",
+                options: {
+                    A: "\\(\\frac{1}{5}\\)",
+                    B: "\\(\\frac{2}{5}\\)",
+                    C: "\\(\\frac{3}{5}\\)",
+                    D: "\\(\\frac{4}{5}\\)",
+                    E: "\\(1\\)"
+                },
+                correct: "B",
+                hint: "Substitusikan nilai \\(a\\) dan \\(b\\). Hitung perpangkatan satu per satu menggunakan aturan pangkat bulat positif."
+            },
+            {
+                question: "Bentuk sederhana dari operasi eksponen kompleks \\(\\left(\\frac{x^2 y^{20}}{x^5 y^2}\\right)^{-1}\\) adalah...",
+                options: {
+                    A: "\\(\\frac{x^3}{y^{18}}\\)",
+                    B: "\\(\\frac{y^{18}}{x^3}\\)",
+                    C: "\\(x^3 y^{18}\\)",
+                    D: "\\(\\frac{x^3}{y^9}\\)",
+                    E: "\\(\\frac{y^9}{x^3}\\)"
+                },
+                correct: "A",
+                hint: "Sederhanakan bagian dalam kurung terlebih dahulu, setelah itu kalikan pangkat hasil dengan eksponen luar (-1)."
+            }
+        ];
+
+        let evalCurrentIdx = 0;
+        let evalAnswers = {}; // Format: index -> selected_option
+        let evalTimerInterval = null;
+        let evalSeconds = 0;
+
+        function startEvaluation() {
+            playSfx('snd-click');
+            document.getElementById('eval-splash').classList.add('hidden');
+            document.getElementById('eval-quiz').classList.remove('hidden');
+            document.getElementById('eval-result').classList.add('hidden');
+            
+            // State resets
+            evalCurrentIdx = 0;
+            evalAnswers = {};
+            evalSeconds = 0;
+            
+            // Timer launch
+            clearInterval(evalTimerInterval);
+            evalTimerInterval = setInterval(() => {
+                evalSeconds++;
+                const mins = String(Math.floor(evalSeconds / 60)).padStart(2, '0');
+                const secs = String(evalSeconds % 60).padStart(2, '0');
+                document.getElementById('evalTimeDisplay').innerHTML = `<i class="far fa-hourglass mr-1.5"></i>${mins}:${secs}`;
+            }, 1000);
+
+            renderEvalQuestion();
+        }
+
+        function renderEvalQuestion() {
+            const q = evaluasiDatabase[evalCurrentIdx];
+            
+            // Header stats
+            document.getElementById('evalCurrentIndex').innerText = evalCurrentIdx + 1;
+            document.getElementById('evalProgressBar').style.width = `${((evalCurrentIdx + 1) / 5) * 100}%`;
+
+            // Question Text
+            document.getElementById('evalQuestionText').innerHTML = q.question;
+            
+            // Hint text
+            document.getElementById('hintBox').classList.remove('hidden');
+            document.getElementById('hintText').innerHTML = q.hint;
+
+            // Render Options (A-E)
+            const options = ['A', 'B', 'C', 'D', 'E'];
+            options.forEach(opt => {
+                const btn = document.getElementById(`opt-${opt}`);
+                const optTextSpan = btn.querySelector('.opt-text');
+                optTextSpan.innerHTML = q.options[opt];
+                
+                // Normal theme reset
+                btn.className = "eval-opt-btn w-full text-left px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-850 text-xs font-semibold text-slate-300 border border-slate-800 hover:border-indigo-500/50 transition-all flex items-start gap-2.5";
+                btn.querySelector('span:first-child').className = "bg-slate-800 text-slate-400 px-1.5 py-0.5 rounded text-[10px] font-bold";
+            });
+
+            // If user has already selected, visual match
+            const preSel = evalAnswers[evalCurrentIdx];
+            if (preSel) {
+                const preBtn = document.getElementById(`opt-${preSel}`);
+                preBtn.className = "eval-opt-btn w-full text-left px-4 py-2.5 rounded-xl bg-indigo-650 text-white border-indigo-400 transition-all flex items-start gap-2.5 shadow-lg shadow-indigo-500/20";
+                preBtn.querySelector('span:first-child').className = "bg-indigo-500 text-white px-1.5 py-0.5 rounded text-[10px] font-bold";
+                document.getElementById('evalSubmitBtn').removeAttribute('disabled');
+            } else {
+                document.getElementById('evalSubmitBtn').setAttribute('disabled', 'true');
+            }
+
+            // Math Re-render in scope
+            renderMathInElement(document.getElementById('eval-quiz'), {
+                delimiters: [
+                    {left: '$$', right: '$$', display: true},
+                    {left: '$', right: '$', display: false},
+                    {left: '\\(', right: '\\)', display: false},
+                    {left: '\\[', right: '\\]', display: true}
+                ]
+            });
+        }
+
+        function selectEvalOption(optionCode) {
+            playSfx('snd-click');
+            evalAnswers[evalCurrentIdx] = optionCode;
+            
+            // Visual highlights
+            const options = ['A', 'B', 'C', 'D', 'E'];
+            options.forEach(opt => {
+                const btn = document.getElementById(`opt-${opt}`);
+                if (opt === optionCode) {
+                    btn.className = "eval-opt-btn w-full text-left px-4 py-2.5 rounded-xl bg-indigo-650 text-white border-indigo-400 transition-all flex items-start gap-2.5 shadow-lg shadow-indigo-500/20";
+                    btn.querySelector('span:first-child').className = "bg-indigo-500 text-white px-1.5 py-0.5 rounded text-[10px] font-bold";
+                } else {
+                    btn.className = "eval-opt-btn w-full text-left px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-850 text-xs font-semibold text-slate-300 border border-slate-800 hover:border-indigo-500/50 transition-all flex items-start gap-2.5";
+                    btn.querySelector('span:first-child').className = "bg-slate-800 text-slate-400 px-1.5 py-0.5 rounded text-[10px] font-bold";
+                }
+            });
+
+            // Unlock next btn
+            document.getElementById('evalSubmitBtn').removeAttribute('disabled');
+        }
+
+        function submitEvalQuestion() {
+            playSfx('snd-click');
+            if (evalCurrentIdx < evaluasiDatabase.length - 1) {
+                evalCurrentIdx++;
+                renderEvalQuestion();
+            } else {
+                // Done, calculate metrics and display summary!
+                finishEvaluation();
+            }
+        }
+
+        function finishEvaluation() {
+            clearInterval(evalTimerInterval);
+            
+            // Calculate scores
+            let scoreCount = 0;
+            evaluasiDatabase.forEach((q, idx) => {
+                if (evalAnswers[idx] === q.correct) {
+                    scoreCount++;
+                }
+            });
+
+            const scorePercent = (scoreCount / 5) * 100;
+
+            // Render final view of Evaluasi
+            document.getElementById('eval-quiz').classList.add('hidden');
+            const resultPane = document.getElementById('eval-result');
+            resultPane.classList.remove('hidden');
+
+            // Render visual circular chart representation
+            const circle = document.getElementById('resultCircle');
+            circle.innerText = `${scorePercent}%`;
+            if (scorePercent >= 75) {
+                playSfx('snd-correct');
+                circle.className = "w-20 h-20 rounded-full flex items-center justify-center text-lg font-black text-white bg-emerald-600 shadow-xl border-4 border-emerald-400 relative";
+                document.getElementById('resultStatusLabel').className = "text-white text-[10px] font-bold px-2 py-0.5 rounded inline-block bg-emerald-600 mt-1";
+                document.getElementById('resultStatusLabel').innerText = "TUNTAS (LULUS)";
+                document.getElementById('resultTitle').innerText = "Selamat! Anda Tuntas Belajar";
+                document.getElementById('resultFeedback').innerText = "Anda telah berhasil menguasai materi eksponen bulat dan pecahan dengan gemilang.";
+            } else {
+                playSfx('snd-wrong');
+                circle.className = "w-20 h-20 rounded-full flex items-center justify-center text-lg font-black text-white bg-red-600 shadow-xl border-4 border-red-400 relative";
+                document.getElementById('resultStatusLabel').className = "text-white text-[10px] font-bold px-2 py-0.5 rounded inline-block bg-red-600 mt-1";
+                document.getElementById('resultStatusLabel').innerText = "REMIDIAL";
+                document.getElementById('resultTitle').innerText = "Ayo Coba Belajar Lagi";
+                document.getElementById('resultFeedback').innerText = "Nilai KKTP Anda di bawah 75. Silakan baca ulang materi lalu ulangi pengerjaan.";
+            }
+
+            document.getElementById('resultCorrectCount').innerText = `${scoreCount} / 5`;
+        }
+
+        function resetEvaluation() {
+            playSfx('snd-click');
+            document.getElementById('eval-splash').classList.remove('hidden');
+            document.getElementById('eval-quiz').classList.add('hidden');
+            document.getElementById('eval-result').classList.add('hidden');
+        }
+
+        // Global Reset App Trigger
+        function resetApp() {
+            playSfx('snd-click');
+            initLatihan();
+            resetEvaluation();
+            switchSection('home');
+        }
+
+        // Initialize state on DOM Ready
+        window.onload = function() {
+            // Render Math initially when the entire DOM/body is fully loaded
+            try {
+                renderMathInElement(document.body, {
+                    delimiters: [
+                        {left: '$$', right: '$$', display: true},
+                        {left: '$', right: '$', display: false},
+                        {left: '\\(', right: '\\)', display: false},
+                        {left: '\\[', right: '\\]', display: true}
+                    ]
+                });
+            } catch (e) {
+                console.error("Gagal merender matematika awal:", e);
+            }
+            
+            // Setup math variables rendering
+            switchSection('home');
+        };
+    </script>
+</body>
+</html>
